@@ -3,7 +3,7 @@
 // we ask the Worker who we are via /api/auth/status instead.
 import { redirect } from "react-router-dom";
 import { api, paths } from "@/routes/paths";
-import type { Role } from "@/shared/auth";
+import type { Role } from "@/auth/shared";
 
 export type { Role };
 export interface AuthStatus {

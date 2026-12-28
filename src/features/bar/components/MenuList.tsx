@@ -1,7 +1,7 @@
 // src/features/bar/components/MenuList.tsx
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FAMILY_INFO } from "@/shared/families";
+import { FAMILY_INFO } from "../shared/families";
 import { listDrinks} from "../services/barService";
 import { drinkHref } from "../lib/lineage";
 import type { Drink } from "../types";

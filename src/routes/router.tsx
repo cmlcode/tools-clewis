@@ -6,10 +6,10 @@ import { paths } from "./paths";
 import { guard } from "@/lib/auth";
 
 // Router/Admin Pages
-import { LoginPage } from "@/features/auth/LoginPage";
-import { LauncherPage } from "@/features/launcher/LauncherPage";
-import { AccountPage } from "@/features/account/AccountPage";
-import { AdminPage } from "@/features/admin/AdminPage";
+import { LoginPage } from "@/auth/LoginPage";
+import { LauncherPage } from "@/launcher/LauncherPage";
+import { AccountPage } from "@/account/AccountPage";
+import { AdminPage } from "@/admin/AdminPage";
 
 // Bar Pages
 import { BarPage } from "@/features/bar/BarPage";
