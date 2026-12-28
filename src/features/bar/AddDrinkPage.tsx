@@ -13,7 +13,7 @@ import {
   type Family,
   type DrinkChange,
   type Role,
-} from "@/shared/families";
+} from "./shared/families";
 import { createDrink, listDrinks, updateDrink } from "./services/barService";
 import { ancestors, indexById } from "./lib/lineage";
 import type { Drink } from "./types";

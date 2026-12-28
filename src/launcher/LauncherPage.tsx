@@ -4,7 +4,7 @@ import { tools, type Tool } from "./data/tools";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { Link } from "react-router-dom";
 import { paths } from "@/routes/paths";
-import { useBarStatus } from "@/features/bar/hooks/useBarStatus";
+import { useBarStatus } from "@/features/bar";
 
 export function LauncherPage() {
   const { loggedIn, email, role, logout } = useAuthStatus();

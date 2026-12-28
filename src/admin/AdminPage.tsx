@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { paths } from "@/routes/paths";
 import type { ApiResult } from "@/lib/http";
-import type { UserDto } from "@/shared/auth";
+import type { UserDto } from "@/auth/shared";
 import { createManager, deleteUser, listUsers, updateUser } from "./adminApi";
  
 type Message = { kind: "ok" | "error"; text: string };

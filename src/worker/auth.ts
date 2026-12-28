@@ -8,7 +8,7 @@ import {
   UpdateUserBody,
   type Role,
   type UserDto,
-} from '../shared/auth';
+} from '../auth/shared';
 import { invalid, json, parseId, readJson } from './http';
 
 export type { Role };

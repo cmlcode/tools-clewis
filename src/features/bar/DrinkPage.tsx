@@ -5,7 +5,7 @@ import { Panel } from "@/components/ui/Panel";
 import { paths } from "@/routes/paths";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { isManager } from "@/lib/auth";
-import { FAMILY_INFO } from "@/shared/families";
+import { FAMILY_INFO } from "./shared/families";
 import { listDrinks} from "./services/barService";
 import { ChangeChips } from "./components/ChangeChips";
 import { ancestors, drinkHref, indexById} from "./lib/lineage";

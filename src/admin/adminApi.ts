@@ -1,7 +1,7 @@
 // src/features/admin/adminApi.ts
 import { api } from "@/routes/paths";
 import { call } from "@/lib/http";
-import type { UserDto } from "@/shared/auth";
+import type { UserDto } from "@/auth/shared";
 
 export const listUsers = () => call<UserDto[]>(api.admin.users, "GET");
 

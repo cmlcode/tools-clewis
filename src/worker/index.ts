@@ -13,7 +13,7 @@ import {
   type Role,
   type User,
 } from './auth';
-import { handleBarApiRequest } from './bar';
+import { handleBarApiRequest } from '../features/bar/server';
 import { handleRecipesApiRequest } from '../features/recipes/server';
 import { json } from './http';
 

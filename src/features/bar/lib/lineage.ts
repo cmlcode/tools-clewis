@@ -1,7 +1,7 @@
 // src/features/bar/lib/lineage.ts
 // Builds the family tree from the flat drink list. A home bar has a few dozen drinks,
 // so the whole list is fetched once and the tree is worked out here (no recursive SQL).
-import { ROLE_LABELS, type Role, type DrinkChange } from "@/shared/families";
+import { ROLE_LABELS, type Role, type DrinkChange } from "../shared/families";
 import type { Drink } from "../types";
 
 export const drinkHref = (id: number) => `/bar/drinks/${id}`;

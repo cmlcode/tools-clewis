@@ -1,6 +1,6 @@
-// worker/bar.ts
-import type { User } from './auth';
-import { invalid, json, parseId, readJson } from './http';
+// src/features/shared/bar.ts
+import type { User } from '../../../worker/auth';
+import { invalid, json, parseId, readJson } from '../../../worker/http';
 import {
   CreateOrderBody,
   CreateDrinkBody,

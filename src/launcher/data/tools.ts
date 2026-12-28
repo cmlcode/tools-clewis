@@ -23,6 +23,6 @@ export const tools: Tool[] = [
     description: 'View recipes',
     href: '/recipes/',
     status: 'Active',
-    public: false,
+    public: true,
   },
 ];
