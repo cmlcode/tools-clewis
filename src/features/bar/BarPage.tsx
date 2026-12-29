@@ -1,9 +1,9 @@
 // src/features/bar/BarPage.tsx
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { MenuList } from "./components/MenuList.tsx";
-import { OrderForm } from "./components/OrderForm.tsx";
-import { OrdersWidget } from "./components/OrdersWidget.tsx";
+import { MenuList } from "./components/MenuList";
+import { OrderForm } from "./components/OrderForm/OrderForm";
+import { OrdersWidget } from "./components/OrdersWidget/OrdersWidget";
 import { useAuthStatus } from "../auth/hooks/useAuth";
 import { isManager } from "@/shared/permissions";
 import { useBarStatus } from "./hooks/useBarStatus";

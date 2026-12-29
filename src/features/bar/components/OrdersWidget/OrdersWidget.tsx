@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Panel } from "@/components/ui/Panel";
-import { listOrders, updateOrderStatus } from "../api";
-import type { Order, OrderStatus } from "../types";
-import { DrinkLink } from "./DrinkLink";
+import { listOrders, updateOrderStatus } from "../../api";
+import type { Order, OrderStatus } from "../../types";
+import { DrinkLink } from "../DrinkLink";
 import "./orders-widget.css";
 
 const POLL_INTERVAL_MS = 5000;

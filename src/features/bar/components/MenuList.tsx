@@ -1,10 +1,10 @@
 // src/features/bar/components/MenuList.tsx
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { FAMILY_INFO } from "../shared/families";
-import { listDrinks} from "../api";
-import { drinkHref } from "../lib/lineage";
+import { listDrinks } from "../api";
 import type { Drink } from "../types";
+import { DrinkModal } from "./DrinkModal/DrinkModal";
+import {drinkHref} from "../lib/lineage"
 import "../lineage.css";
 
 interface MenuListProps {
@@ -18,6 +18,7 @@ export function MenuList({ onPick, disabled = false }: MenuListProps) {
   const [drinks, setDrinks] = useState<Drink[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
+  const [selectedDrinkId, setSelectedDrinkId] = useState<Drink["id"] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -87,37 +88,55 @@ export function MenuList({ onPick, disabled = false }: MenuListProps) {
         {drinks ? `${matches.length} drinks` : ""}
       </p>
 
-      {failed && <p className="menu-note">Couldn't load the menu. You can still type a drink below.</p>}
+      {failed && <p className="menu-note">Couldn&apos;t load the menu. You can still type a drink below.</p>}
       {!failed && drinks === null && <p className="menu-note">Loading the menu…</p>}
       {drinks && drinks.length === 0 && <p className="menu-note">The menu is empty right now.</p>}
       {drinks && drinks.length > 0 && matches.length === 0 && (
         <p className="menu-note">Nothing on the menu matches that. Try another word.</p>
       )}
 
-      <ul className="menu-list">
-        {matches.map((r) => (
-          <li key={r.id} className="menu-item">
-            <div>
-              <Link to={drinkHref(r.id)} className="menu-name">
-                {r.name}
-              </Link>
-              {r.family && (
-                <span className={`family-tag family--${r.family}`}>{FAMILY_INFO[r.family].label} family</span>
-              )}
-              <span className="menu-desc">{r.description || r.ingredients}</span>
-            </div>
-            <button
-              type="button"
-              className="menu-order"
-              disabled={disabled}
-              onClick={() => onPick(r.name)}
-              aria-label={`Order ${r.name}`}
-            >
-              Order →
-            </button>
-          </li>
-        ))}
-      </ul>
+			<ul className="menu-list">
+				{matches.map((r) => (
+					<li key={r.id} className="menu-item">
+						<div>
+							<a
+								href={drinkHref(r.id)}
+								className="menu-name"
+								onClick={(e) => {
+									// Let Cmd/Ctrl/Shift/middle-click open the normal route in a new tab
+									if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+									e.preventDefault();
+									setSelectedDrinkId(r.id);
+								}}
+							>
+								{r.name}
+							</a>
+							{r.family && (
+								<span className={`family-tag family--${r.family}`}>{FAMILY_INFO[r.family].label} family</span>
+							)}
+							<span className="menu-desc">{r.description || r.ingredients}</span>
+						</div>
+						<button
+							type="button"
+							className="menu-order"
+							disabled={disabled}
+							onClick={() => onPick(r.name)}
+							aria-label={`Order ${r.name}`}
+						>
+							Order →
+						</button>
+					</li>
+				))}
+			</ul>
+
+      <DrinkModal
+        open={selectedDrinkId !== null}
+        drinkId={selectedDrinkId}
+        initialDrinks={drinks}
+        onSelectDrink={(id) => setSelectedDrinkId(id)}
+        onOrder={(drink) => onPick(drink.name)}
+        onClose={() => setSelectedDrinkId(null)}
+      />
     </section>
   );
 }
