@@ -6,7 +6,6 @@ import { call } from "@/lib/http";
 import { PASSWORD_MAX, PASSWORD_MIN, type ChangePasswordBody } from "@/shared/auth";
 import type { Message } from "@/lib/message";
 
-
 export function AccountPage() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
