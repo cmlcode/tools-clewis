@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getBarStatus, setBarStatus } from "../services/barService";
+import { getBarStatus, setBarStatus } from "../api";
 
 export function useBarStatus() {
   const [isOpen, setIsOpen] = useState<boolean | null>(null);

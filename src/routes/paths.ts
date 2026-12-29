@@ -1,20 +1,32 @@
 // src/routes/paths.ts
 
 export const paths = {
+
+	// Router/Admin Pages
+  account: "/account",
+  admin: "/admin",
   launcher: "/",
+  login: "/login",
+
+	// Bar Pages
   bar: "/bar",
+
+	recipes: "/recipes",
 } as const;
 
 export const api = {
   auth: {
-    login: "/auth/login",
-    logout: "/auth/logout",
-    status: "/auth/status",
+    login: "/api/auth/login",
+    logout: "/api/auth/logout",
+    status: "/api/auth/status",
+		changePassword: "/api/auth/change-password",
   },
 
-  bar: {
-    orders: "/api/bar/orders",
-    recipes: "/api/bar/recipes",
-    status: "/api/bar/status",
+  admin: {
+    users: "/api/admin/users",
   },
+
+  bar: { list: "/api/bar" },
+
+	recipes: { list: "/api/recipes" }
 } as const;
