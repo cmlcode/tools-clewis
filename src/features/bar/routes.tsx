@@ -4,12 +4,10 @@ import type { RouteObject } from "react-router-dom";
 import { guard } from "../auth";
 import { barPaths } from "./paths";
 import { BarPage } from "./BarPage";
-import { DrinkPage } from "./DrinkPage";
-import { AddDrinkPage } from "./AddDrinkPage";
+import { AddDrinkPage } from "./AddDrinkPage"
 
 export const barRoutes: RouteObject[] = [
   { path: barPaths.home, element: <BarPage /> },
   { path: barPaths.newDrink, loader: guard("admin", "manager"), element: <AddDrinkPage/> },
   { path: barPaths.editDrink, loader: guard("admin", "manager"), element: <AddDrinkPage/> },
-  { path: barPaths.drink, element: <DrinkPage /> },
 ];

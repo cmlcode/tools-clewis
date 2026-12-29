@@ -1,6 +1,4 @@
 // src/features/bar/components/DrinkLink.tsx
-// Shows a drink name; if the menu has a drink with that name, it links to the drink page.
-// The drinks list is fetched once and shared by every DrinkLink on the page.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listDrinks } from "../api";
@@ -8,7 +6,8 @@ import { drinkHref } from "../lib/lineage";
 import type { Drink } from "../types";
 
 let cache: Promise<Drink[]> | null = null;
-function drinks(): Promise<Drink[]> {
+
+export function getDrinksCache(): Promise<Drink[]> {
   if (!cache) {
     cache = listDrinks().catch(() => {
       cache = null; // let the next render try again
@@ -20,13 +19,22 @@ function drinks(): Promise<Drink[]> {
 
 const norm = (s: string) => s.trim().toLowerCase();
 
-export function DrinkLink({ name }: { name: string }) {
-  const [match, setMatch] = useState<Drink| null>(null);
+interface DrinkLinkProps {
+  name: string;
+  /** When provided, opens the drink in a popup instead of navigating. */
+  onSelectDrink?: (drinkId: Drink["id"]) => void;
+  className?: string;
+}
+
+export function DrinkLink({ name, onSelectDrink, className = "drink-link" }: DrinkLinkProps) {
+  const [match, setMatch] = useState<Drink | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    drinks().then((list) => {
-      if (!cancelled) setMatch(list.find((r) => norm(r.name) === norm(name)) ?? null);
+    getDrinksCache().then((list) => {
+      if (!cancelled) {
+        setMatch(list.find((r) => norm(r.name) === norm(name)) ?? null);
+      }
     });
     return () => {
       cancelled = true;
@@ -34,8 +42,26 @@ export function DrinkLink({ name }: { name: string }) {
   }, [name]);
 
   if (!match) return <>{name}</>;
+
+	if (onSelectDrink) {
+		return (
+			<a
+				href={drinkHref(match.id)}
+				className={className}
+				title="View drink"
+				onClick={(e) => {
+					if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+					e.preventDefault();
+					onSelectDrink(match.id);
+				}}
+			>
+				{name}
+			</a>
+		);
+	}
+
   return (
-    <Link to={drinkHref(match.id)} className="drink-link" title="View drink">
+    <Link to={drinkHref(match.id)} className={className} title="View drink">
       {name}
     </Link>
   );

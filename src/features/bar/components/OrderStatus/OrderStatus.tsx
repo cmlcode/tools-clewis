@@ -1,4 +1,4 @@
-import type { PublicOrder } from "../types";
+import type { PublicOrder } from "../../types";
 import "./order-status.css";
 
 const STATUS_LABEL: Record<PublicOrder["status"], string> = {
