@@ -54,15 +54,6 @@ export function OrderForm({ isOpen, drink, onDrinkChange }: OrderFormProps) {  c
     );
   }
 
-  if (isOpen === false) {
-    return (
-      <Panel className="order-form">
-        <h2>Bar Order</h2>
-        <p>The bar is closed right now — check back later.</p>
-      </Panel>
-    );
-  }
-
   return (
     <Panel className="order-form">
       <form onSubmit={handleSubmit}>
