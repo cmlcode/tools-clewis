@@ -59,18 +59,6 @@ export function BarPage() {
 
         <h1>Bar</h1>
         <p>Order drinks from the bar</p>
-<<<<<<< HEAD
-				{loggedIn && isOpen !== null && (
-					<button type="button" onClick={toggle}>
-						{isOpen ? "Close bar" : "Open bar"}
-					</button>
-				)}
-				<div className={`bar-content${loggedIn ? " bar-content--owner" : ""}`}>
-					<OrderForm isOpen={isOpen} />
-					{loggedIn && <OrdersWidget />}
-				</div>
-=======
->>>>>>> origin/main
       </header>
 
       {/* render nothing until we know who is looking, so managers don't see a flash of the guest form */}
