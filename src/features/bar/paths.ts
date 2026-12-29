@@ -6,7 +6,7 @@ import { paths } from "@/routes/paths";
 const home = paths.bar;
 
 export const barPaths = {
-  home, // the bar page
+  home: paths.bar,
   newDrink: `${home}/drinks/new`,
   drink: `${home}/drinks/:id`, // route pattern
   editDrink: `${home}/drinks/:id/edit`, // route pattern

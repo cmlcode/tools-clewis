@@ -1,7 +1,7 @@
 // src/features/bar/routes.tsx
 // The bar section's routes. The main router just spreads this in:  ...barRoutes
 import type { RouteObject } from "react-router-dom";
-import { guard } from "@/lib/auth";
+import { guard } from "../auth";
 import { barPaths } from "./paths";
 import { BarPage } from "./BarPage";
 import { DrinkPage } from "./DrinkPage";

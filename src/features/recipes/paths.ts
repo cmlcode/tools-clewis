@@ -6,7 +6,7 @@ import { paths } from "@/routes/paths";
 const home = paths.recipes;
 
 export const recipePaths = {
-  home, // the library
+  home: paths.recipes,
   new: `${home}/new`,
   detail: `${home}/:slug`, // route pattern
   edit: `${home}/:slug/edit`, // route pattern

@@ -3,8 +3,9 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api, paths } from "@/routes/paths";
 import { call } from "@/lib/http";
+import { PASSWORD_MAX, PASSWORD_MIN, type ChangePasswordBody } from "@/shared/auth";
+import type { Message } from "@/lib/message";
 
-type Message = { kind: "ok" | "error"; text: string };
 
 export function AccountPage() {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -23,10 +24,8 @@ export function AccountPage() {
     }
 
     setBusy(true);
-    const r = await call<{ ok: true }>(api.auth.changePassword, "POST", {
-      currentPassword,
-      newPassword,
-    });
+		const body: ChangePasswordBody = { currentPassword, newPassword };
+		const r = await call<{ ok: true }>(api.auth.changePassword, "POST", body);
     setBusy(false);
 
     if (r.ok) {
@@ -69,12 +68,11 @@ export function AccountPage() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             autoComplete="new-password"
-            minLength={12}
-            maxLength={200}
+            minLength={PASSWORD_MIN}
+            maxLength={PASSWORD_MAX}
             required
           />
         </label>
-        <small>At least 12 characters.</small>
 
         <label>
           Confirm new password

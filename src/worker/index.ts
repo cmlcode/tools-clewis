@@ -10,9 +10,9 @@ import {
   handleLogout,
   handleStatus,
   handleUpdateUser,
-  type Role,
   type User,
 } from './auth';
+import { Role } from '../shared/user.ts'
 import { handleBarApiRequest } from '../features/bar/server';
 import { handleRecipesApiRequest } from '../features/recipes/server';
 import { json } from './http';

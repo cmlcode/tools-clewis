@@ -1,7 +1,7 @@
 /* src/features/launcher/components/ToolCard.tsx */
 import { Link } from "react-router-dom";
 import { Panel } from "@/components/ui/Panel";
-import type { Tool } from "../data/tools";
+import type { Tool } from "../../data/tools.ts";
 import "./tool-card.css"
 
 /** A status that comes from live data (e.g. the bar's open/closed), overriding tool.status. */

@@ -1,10 +1,10 @@
 // src/features/launcher/LauncherPage.tsx
-import { ToolCard, type LiveStatus } from "./components/ToolCard";
+import { ToolCard, type LiveStatus } from "./components/ToolCard/ToolCard";
 import { tools, type Tool } from "./data/tools";
-import { useAuthStatus } from "@/hooks/useAuthStatus";
+import { useAuthStatus } from "../auth/hooks/useAuth";
 import { Link } from "react-router-dom";
 import { paths } from "@/routes/paths";
-import { useBarStatus } from "@/features/bar";
+import { useBarStatus } from "../bar";
 
 export function LauncherPage() {
   const { loggedIn, email, role, logout } = useAuthStatus();

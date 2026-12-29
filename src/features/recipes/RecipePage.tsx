@@ -1,8 +1,8 @@
 // src/features/recipes/RecipePage.tsx
 import { Link, useParams } from "react-router-dom";
 import { paths } from "@/routes/paths";
-import { useAuthStatus } from "@/hooks/useAuthStatus";
-import { isManager } from "@/lib/auth";
+import { useAuthStatus } from "../auth/hooks/useAuth";
+import { isManager } from "@/shared/permissions";
 import type { RecipeDto } from "./shared/recipes";
 import { getRecipe } from "./api";
 import { IngredientList } from "./components/IngredientList";

@@ -2,7 +2,8 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { paths } from "@/routes/paths";
-import { login } from "@/lib/auth";
+import { login } from "./api";
+import { refreshAuth } from "./hooks/useAuth";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -11,21 +12,26 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
+	async function onSubmit(e: FormEvent<HTMLFormElement>) {
+		e.preventDefault();
+		setBusy(true);
+		setError(null);
 
-    const result = await login(email.trim(), password);
-    setBusy(false);
-
-    if (result.ok) {
-      navigate(paths.launcher, { replace: true });
-    } else {
-      setError(result.error);
-      setPassword("");
-    }
-  }
+		try {
+			const result = await login(email.trim(), password);
+			if (!result.ok) {
+				setError(result.error);
+				setPassword("");
+				return;
+			}
+			await refreshAuth();
+			navigate(paths.launcher, { replace: true });
+		} catch {
+			setError("Couldn't reach the server. Please try again.");
+		} finally {
+			setBusy(false);
+		}
+	}
 
   return (
     <main>

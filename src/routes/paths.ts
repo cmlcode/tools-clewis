@@ -24,6 +24,7 @@ export const api = {
 
   admin: {
     users: "/api/admin/users",
+		user: (id: number) => `/api/admin/users/${id}`,
   },
 
   bar: { list: "/api/bar" },
