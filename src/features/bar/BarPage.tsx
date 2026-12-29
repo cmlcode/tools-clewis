@@ -7,7 +7,7 @@ import { OrdersWidget } from "./components/OrdersWidget.tsx";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { isManager } from "@/lib/auth";
 import { useBarStatus } from "./hooks/useBarStatus";
-import { paths } from "@/routes/paths";
+import { barPaths } from "./paths";
 import "./bar-page.css";
 
 export function BarPage() {
@@ -45,7 +45,7 @@ export function BarPage() {
               </span>
               {canManage && (
                 <>
-                  <Link className="nav-tab" to={paths.addDrink}>
+                  <Link className="nav-tab" to={barPaths.newDrink}>
                     Add drink 
                   </Link>
                   <button type="button" className="bar-toggle" onClick={toggle}>

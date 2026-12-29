@@ -1,6 +1,8 @@
+/* src/features/bar/components/OrdersWidget.tsx */
+
 import { useCallback, useEffect, useState } from "react";
 import { Panel } from "@/components/ui/Panel";
-import { listOrders, updateOrderStatus } from "../services/barService";
+import { listOrders, updateOrderStatus } from "../api";
 import type { Order, OrderStatus } from "../types";
 import { DrinkLink } from "./DrinkLink";
 import "./orders-widget.css";

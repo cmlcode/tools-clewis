@@ -3,7 +3,7 @@
 // The drinks list is fetched once and shared by every DrinkLink on the page.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { listDrinks } from "../services/barService";
+import { listDrinks } from "../api";
 import { drinkHref } from "../lib/lineage";
 import type { Drink } from "../types";
 

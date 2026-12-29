@@ -12,9 +12,7 @@ import { AccountPage } from "@/account/AccountPage";
 import { AdminPage } from "@/admin/AdminPage";
 
 // Bar Pages
-import { BarPage } from "@/features/bar/BarPage";
-import { AddDrinkPage } from "@/features/bar/AddDrinkPage";
-import { DrinkPage } from "@/features/bar/DrinkPage";
+import { barRoutes } from "@/features/bar/routes";
 
 // Recipes Pages
 import { recipeRoutes } from "@/features/recipes/routes";
@@ -26,13 +24,10 @@ export const router = createBrowserRouter([
   // Public pages: they show or hide owner-only parts based on the logged-in role.
   // The Worker still enforces who may call the private API endpoints.
   { path: paths.launcher, element: <LauncherPage /> },
-  { path: paths.bar, element: <BarPage /> },
-	{ path: paths.drink, element: <DrinkPage /> },
 
   // Pages that need a login
   { path: paths.account, loader: guard(), element: <AccountPage /> },
   { path: paths.admin, loader: guard("admin"), element: <AdminPage /> },
-	{ path: paths.addDrink, loader: guard("admin", "manager"), element: <AddDrinkPage /> },
-	{ path: paths.editDrink, loader: guard("admin", "manager"), element: <AddDrinkPage /> },
+	...barRoutes,
 	...recipeRoutes,
 ]);

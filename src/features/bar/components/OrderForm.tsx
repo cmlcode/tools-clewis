@@ -1,7 +1,7 @@
 import { Panel } from "@/components/ui/Panel";
 import { useUser } from "@/hooks/useUser";
 import { useState } from "react";
-import { placeOrder } from "../services/barService";
+import { placeOrder } from "../api";
 import { useMyOrder } from "../hooks/useMyOrder";
 import { BarClosedError } from "../errors";
 import { OrderStatus } from "./OrderStatus";

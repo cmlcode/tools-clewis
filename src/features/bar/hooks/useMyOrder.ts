@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getOrder } from "../services/barService";
+import { getOrder } from "../api";
 import type { PublicOrder } from "../types"; 
 
 const KEY = "bar_my_order_id";

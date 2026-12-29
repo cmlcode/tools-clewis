@@ -1,33 +1,10 @@
 // src/features/recipes/api.ts
+import { request } from "@/lib/http";
 import type { RecipeBodyInput, RecipeDto, RecipeSummaryDto } from "./shared/recipes";
 
-/** This feature owns its endpoints, so nothing about recipes needs adding to routes/paths.ts. */
+export { ApiError } from "@/lib/http";
+
 const BASE = "/api/recipes";
-
-export class ApiError extends Error {
-  constructor(public status: number, message: string) {
-    super(message);
-  }
-}
-
-async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(url, {
-    credentials: "same-origin",
-    ...init,
-    headers: init.body ? { "Content-Type": "application/json", ...init.headers } : init.headers, // a caller-set Content-Type wins
-  });
-  if (!res.ok) {
-    let message = `Request failed (${res.status})`;
-    try {
-      const body = (await res.json()) as { error?: string };
-      if (body.error) message = body.error;
-    } catch {
-      /* not JSON; keep the generic message */
-    }
-    throw new ApiError(res.status, message);
-  }
-  return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
-}
 
 const one = (slug: string) => `${BASE}/${encodeURIComponent(slug)}`;
 

@@ -14,7 +14,7 @@ import {
   type DrinkChange,
   type Role,
 } from "./shared/families";
-import { createDrink, listDrinks, updateDrink } from "./services/barService";
+import { createDrink, listDrinks, updateDrink } from "./api";
 import { ancestors, indexById } from "./lib/lineage";
 import type { Drink } from "./types";
 import "./add-drink.css";
